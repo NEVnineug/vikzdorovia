@@ -21,6 +21,11 @@ vikzdorovia-redesign/
     └── tools/images.py   ← конвертація оригінальних зображень у WebP
 ```
 
+## Перегляд онлайн
+
+**https://nevnineug.github.io/vikzdorovia/** — GitHub Pages. Оновлюється автоматично після кожного push у `main`
+(`.github/workflows/pages.yml` збирає сайт із `src/` і публікує в гілку `gh-pages`).
+
 ## Збірка та перегляд
 
 ```bash
@@ -30,6 +35,9 @@ cd ../site && python3 -m http.server 8080   # http://localhost:8080
 ```
 
 Сайт також відкривається без сервера (file://) — посилання відносні.
+
+Для розміщення не в корені домену (як на GitHub Pages) потрібна лише змінна `SITE_BASE` — вона потрібна сторінці 404:
+`SITE_OUT=/шлях/до/виводу SITE_BASE=/vikzdorovia/ python3 build.py`.
 
 ## Структура (URL оригіналу збережено)
 

@@ -12,7 +12,10 @@ from markupsafe import Markup
 from bs4 import BeautifulSoup
 
 SRC = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(SRC), 'site')
+OUT = os.environ.get('SITE_OUT') or os.path.join(os.path.dirname(SRC), 'site')
+# URL path where the site is served; only the 404 page needs it (it is served at any depth).
+# '/' for the real domain, e.g. '/vikzdorovia/' for a GitHub Pages project site.
+BASE = os.environ.get('SITE_BASE', '/')
 DOMAIN = 'https://vikzdorovia.com.ua'
 TODAY = datetime.date(2026, 12, 7)
 VERSION = '20261207'
@@ -156,6 +159,8 @@ ART_ORDER = sorted(ART, key=lambda p: ART[p]['iso'], reverse=True)
 
 # ------------------------------------------------------------------ helpers
 def rel_root(path):
+    if path == '/404/':
+        return BASE
     depth = len([x for x in path.strip('/').split('/') if x])
     return '../' * depth
 
