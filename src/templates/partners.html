@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">Партнери</h1>
+    <p class="lead">Співпраця медичного центру «Вік здоров’я» з партнерами покращує якість наданих послуг.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    {% for g in partners %}
+    <div class="{% if not loop.first %}mt-l{% endif %}">
+      <div class="block__head"><h2>{{ g.group }}</h2></div>
+      <div class="logo-row" style="grid-template-columns:repeat(auto-fill,minmax(min(150px,40%),1fr))">
+        {% for l in g.logos %}<div class="logo-tile reveal" style="height:140px;--d:{{ loop.index0 }}">{{ img(l, g.group ~ ' — партнер', '220px') }}</div>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{{ m.book_section(title='Стати партнером', lead='Наш менеджер зв’яжеться з вами, щоб обговорити співпрацю.', source='partner') }}
+{% endblock %}

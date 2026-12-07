@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero page-hero--photo">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <span class="badge mt-s">Check-up</span>
+        <h1 class="h1">{{ pk.title }}</h1>
+        {% if pk.sub %}<p class="lead">{{ pk.sub }}</p>{% endif %}
+        <div class="btn-row mt-m">
+          {% if pk.price_num %}<span class="price-tag" style="font-size:2rem;margin-right:12px">{{ pk.price_num|money }}<small>грн</small></span>{% endif %}
+          <a href="#book" class="btn btn--lg" data-book data-service="Check-up пакет" data-title="Запис на {{ pk.title }}">Записатися на обстеження {{ icon('arrow', 'i-arrow') }}</a>
+        </div>
+      </div>
+      <div class="page-hero__photo">{{ img(pk.img, pk.title, '(max-width: 860px) 100vw, 480px', loading='eager', fetch=true) }}</div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container layout">
+    <div class="prose">{{ fix_html(pk.html, pk.title) }}</div>
+    <aside class="aside">
+      <div class="card-box card-box--navy">
+        <span class="eyebrow">Вартість пакета</span>
+        {% if pk.price_num %}<p class="price-tag mt-s" style="color:#fff;font-size:2rem">{{ pk.price_num|money }}<small>грн</small></p>{% else %}<p class="mt-s">Вартість уточнюйте в адміністратора.</p>{% endif %}
+        <a href="#book" class="btn btn--mint btn--block" data-book data-service="Check-up пакет" data-title="Запис на {{ pk.title }}">Записатися</a>
+        <a href="tel:{{ SITE.phones[0][1] }}" class="btn btn--outline-light btn--block" style="margin-top:10px">{{ icon('phone') }}{{ SITE.phones[0][0] }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--split" style="margin-bottom:28px">
+      <h2 class="h3">Інші Check-up пакети</h2>
+      <a class="link-arrow" href="{{ url('/pakety/') }}" style="justify-self:start">Усі пакети {{ icon('arrow') }}</a>
+    </div>
+    <div class="pkg-grid">{% for p in others %}{{ m.pkg_card(p, d=loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

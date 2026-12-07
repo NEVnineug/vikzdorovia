@@ -1,0 +1,165 @@
+{% macro crumbs_nav(items) %}
+<nav aria-label="Навігаційний ланцюжок">
+  <ol class="crumbs">
+    {% for it in items %}
+    {% if loop.last %}<li><span aria-current="page">{{ it.name }}</span></li>
+    {% else %}<li><a href="{{ url(it.path) }}">{{ it.name }}</a></li>{% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{% endmacro %}
+
+{% macro svc_card(p, sizes='(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw', d=0) %}
+{% set sv = S[p] %}
+<article class="svc-card reveal" style="--d:{{ d }}">
+  <div class="svc-card__img">{{ img(sv.thumb, '', sizes) }}</div>
+  <div class="svc-card__body">
+    <h3 class="svc-card__title"><a href="{{ url(p) }}">{{ sv.name }}</a><span class="svc-card__arrow">{{ icon('arrow') }}</span></h3>
+    <div class="svc-card__meta">
+      {% if sv.children %}<span>{{ icon('check') }}{{ sv.children|length }} {{ plural(sv.children|length, 'послуга', 'послуги', 'послуг') }}</span>{% endif %}
+      {% if sv.consult %}<span>Консультація <span class="svc-card__price">&nbsp;від {{ sv.consult|money }} грн</span></span>{% elif sv.prices %}<span>{{ sv.prices|length }} позицій у прайсі</span>{% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro doc_card(p, d=0, sizes='(max-width: 720px) 72vw, (max-width: 1100px) 33vw, 300px') %}
+{% set dc = DOC[p] %}
+<article class="doc-card reveal" style="--d:{{ d }}" data-tags="{% for x in dc.dirs %}{{ S[x].slug }} {% endfor %}" data-name="{{ dc.name }} {{ dc.role_text }}">
+  <div class="doc-card__img">
+    {{ img(dc.photo, dc.name ~ ' — ' ~ dc.role_text, sizes) }}
+    {% if dc.years %}<span class="doc-card__exp">Досвід {{ dc.years }} {{ plural(dc.years, 'рік', 'роки', 'років') }}</span>{% endif %}
+  </div>
+  <div class="doc-card__body">
+    <h3><a href="{{ url(p) }}">{{ dc.name }}</a></h3>
+    <p>{{ dc.role_text }}</p>
+    <a href="#book" class="doc-card__book" data-book data-doctor="{{ dc.name }}" data-service="{{ S[dc.dirs[0]].name if dc.dirs else '' }}" data-title="Запис до лікаря">Записатися{{ icon('arrow') }}</a>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro pkg_card(path, d=0, feature=false) %}
+{% set pk = PKG[path] %}
+<article class="pkg-card reveal{% if feature %} pkg-card--feature{% endif %}" style="--d:{{ d }}">
+  <div class="pkg-card__img">{{ img(pk.img, '', '(max-width: 600px) 100vw, 33vw') }}</div>
+  <div class="pkg-card__body">
+    <span class="pkg-card__tag">Check-up</span>
+    <h3><a href="{{ url(path) }}">{{ pk.title }}</a></h3>
+    <p>{{ pk.sub }}</p>
+    <div class="pkg-card__foot">
+      {% if pk.price_num %}<span class="price-tag">{{ pk.price_num|money }}<small>грн</small></span>{% else %}<span class="muted">Ціну уточнюйте</span>{% endif %}
+      <span class="svc-card__arrow">{{ icon('arrow') }}</span>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro art_card(p, d=0, wide=false) %}
+{% set a = ART[p] %}
+<article class="art-card reveal{% if wide %} art-card--wide{% endif %}" style="--d:{{ d }}">
+  <div class="art-card__img">{{ img(a.thumb or a.img, '', '(max-width: 800px) 100vw, 40vw') }}</div>
+  <div class="stack" style="--stack:10px">
+    <div class="art-card__meta"><time datetime="{{ a.iso }}">{{ a.date_h }}</time><span>{{ a.read }} хв читання</span></div>
+    <h3><a href="{{ url(p) }}">{{ a.title }}</a></h3>
+    <p>{{ a.excerpt }}</p>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro book_form(source='', service='') %}
+<div class="book-wrap">
+  <form class="form" data-ajax {% if source %}data-source="{{ source }}"{% endif %} action="/wp-admin/admin-ajax.php" method="post">
+    <div class="form__row">
+      <div class="field">
+        <label for="{{ source|default('f') }}-name">Ім’я</label>
+        <input class="input" id="{{ source|default('f') }}-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required>
+        <span class="field__err">Вкажіть ім’я</span>
+      </div>
+      <div class="field">
+        <label for="{{ source|default('f') }}-phone">Телефон</label>
+        <input class="input" id="{{ source|default('f') }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+        <span class="field__err">Вкажіть номер у форматі +380 (XX) XXX-XX-XX</span>
+      </div>
+    </div>
+    {% if source != 'partner' %}
+    <div class="field">
+      <label for="{{ source|default('f') }}-svc">Послуга <span class="opt">(необов’язково)</span></label>
+      <select class="select" id="{{ source|default('f') }}-svc" name="posluga">
+        <option value="">Оберіть напрямок</option>
+        {% for c in CATS %}
+        <optgroup label="{{ c[2] }}">
+          {% for s in c[4] %}{% set n = S['/services/' ~ s ~ '/'].name %}<option value="{{ n }}"{% if n == service %} selected{% endif %}>{{ n }}</option>{% endfor %}
+        </optgroup>
+        {% endfor %}
+        <optgroup label="Інше">
+          <option value="Check-up пакет">Check-up пакет</option>
+          <option value="Медичний туризм">Медичний туризм</option>
+          <option value="Інше">Інше / не знаю, до кого звернутися</option>
+        </optgroup>
+      </select>
+    </div>
+    {% endif %}
+    <div class="field">
+      {% if source == 'partner' %}
+      <label for="{{ source }}-msg">Повідомлення</label>
+      <textarea class="textarea" id="{{ source }}-msg" name="comment" rows="4" placeholder="Компанія та формат співпраці"></textarea>
+      {% else %}
+      <label for="{{ source|default('f') }}-msg">Коментар <span class="opt">(необов’язково)</span></label>
+      <textarea class="textarea" id="{{ source|default('f') }}-msg" name="comment" rows="3" placeholder="Зручний день і час, лікар або коротко про проблему"></textarea>
+      {% endif %}
+    </div>
+    {% if source == 'partner' %}<input type="hidden" name="posluga" value="Партнерство">{% endif %}
+    <button class="btn btn--lg btn--block" type="submit">{{ 'Надіслати заявку' if source == 'partner' else 'Записатися на прийом' }} {{ icon('arrow', 'i-arrow') }}</button>
+    <p class="consent">Натискаючи кнопку, ви погоджуєтеся з <a href="{{ url('/polityka-konfidentsijnosti/') }}">політикою конфіденційності</a>. {{ 'Менеджер зв’яжеться з вами, щоб обговорити співпрацю.' if source == 'partner' else 'Менеджер зв’яжеться з вами для уточнення дати та часу.' }}</p>
+    <div class="form__status" role="status" aria-live="polite"></div>
+  </form>
+  <div class="form-success" role="status" aria-live="polite">
+    {{ icon('check-circle') }}
+    <h3>Дякуємо! Заявку отримано</h3>
+    <p>{{ 'Наш менеджер зв’яжеться з вами найближчим часом.' if source == 'partner' else 'Наш менеджер передзвонить, щоб уточнити дату та час прийому.' }}</p>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro book_section(title='Записатися на прийом', lead='Залиште заявку — наш менеджер зв’яжеться з вами для уточнення дати та часу запису до лікаря.', source='page', service='') %}
+<section class="section" id="zapys" aria-labelledby="book-h">
+  <div class="container">
+    <div class="book reveal">
+      <div class="book__info">
+        <span class="eyebrow">{{ 'Співпраця' if source == 'partner' else 'Запис на прийом' }}</span>
+        <h2 class="h2" id="book-h">{{ title }}</h2>
+        <p class="lead">{{ lead }}</p>
+        <ul class="book__contacts">
+          <li><span class="ico">{{ icon('phone') }}</span><div><small>Телефон</small><a href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}</a><br><a href="tel:{{ SITE.phones[1][1] }}">{{ SITE.phones[1][0] }}</a></div></li>
+          <li><span class="ico">{{ icon('clock') }}</span><div><small>Графік</small><b>Пн–Пт 9:00–19:00 · Сб 9:00–16:00</b></div></li>
+          <li><span class="ico">{{ icon('pin') }}</span><div><small>Адреса</small><a href="{{ SITE.route }}" target="_blank" rel="noopener">{{ SITE.address }}</a></div></li>
+        </ul>
+      </div>
+      <div class="book__form">{{ book_form(source, service) }}</div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro cta_strip(title, text, service='') %}
+<div class="cta-strip reveal">
+  <div>
+    <h2>{{ title }}</h2>
+    <p>{{ text }}</p>
+  </div>
+  <div class="btn-row">
+    <a href="#book" class="btn" data-book {% if service %}data-service="{{ service }}"{% endif %}>Записатися {{ icon('arrow', 'i-arrow') }}</a>
+    <a href="tel:{{ SITE.phones[0][1] }}" class="btn btn--ghost">{{ icon('phone') }} {{ SITE.phones[0][0] }}</a>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro price_table(rows, limit=0, cls='') %}
+<table class="ptable {{ cls }}"{% if limit %} data-limit="{{ limit }}"{% endif %}>
+  <tbody>
+    {% for r in rows %}
+    <tr><td>{{ loop.index }}</td><td>{{ r.name }}</td><td class="ptable__price">{% if r.price %}{{ r.price|money }}<small>грн</small>{% endif %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

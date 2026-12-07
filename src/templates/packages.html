@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">Check-up пакети обстежень</h1>
+    <p class="lead">Ми дбаємо про наших відвідувачів, тому зібрали консультації, УЗД та лабораторні аналізи в готові програми — разом дешевше.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="pkg-grid">
+      {% for it in PKG_ORDER %}{{ m.pkg_card(it.path, d=loop.index0 % 4) }}{% endfor %}
+    </div>
+    <div class="mt-l">{{ m.cta_strip('Не знаєте, який пакет обрати?', 'Адміністратор допоможе підібрати програму обстеження відповідно до віку та скарг.', 'Check-up пакет') }}</div>
+  </div>
+</section>
+{% endblock %}

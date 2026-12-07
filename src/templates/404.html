@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="section notfound">
+  <div class="container container--narrow">
+    <div class="notfound__code">404</div>
+    <h1 class="h2 mt-s">Сторінку не знайдено</h1>
+    <p class="lead mt-s" style="margin-inline:auto">Можливо, її перемістили. Скористайтеся пошуком або перейдіть до розділів нижче.</p>
+    <div class="search mt-m" data-search id="nf-search" style="margin-inline:auto;text-align:left">
+      <div class="search__field">{{ icon('search') }}<input class="search__input" type="search" placeholder="Знайти послугу або лікаря" aria-label="Пошук" role="combobox" aria-expanded="false" aria-controls="nf-results" autocomplete="off"></div>
+      <div class="search__results" id="nf-results" role="listbox"></div>
+    </div>
+    <div class="btn-row mt-m" style="justify-content:center">
+      <a class="btn" href="{{ url('/') }}">На головну</a><a class="btn btn--ghost" href="{{ url('/services/') }}">Послуги</a><a class="btn btn--ghost" href="{{ url('/kontakty/') }}">Контакти</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

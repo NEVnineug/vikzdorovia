@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">3D-тур клінікою</h1>
+    <p class="lead">Пройдіться медичним центром «Вік здоров’я» віртуально — ще до першого візиту.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="map map--tour" data-tour>
+      <div class="map__placeholder" style="background:var(--navy-900) center/cover no-repeat;color:#fff">
+        <div>
+          <span class="hero__badge-ico" style="margin:0 auto 14px;background:var(--mint-400);color:var(--navy-900)">{{ icon('cube') }}</span>
+          <p style="color:#c9cee6">Інтерактивна панорама відкриється в цьому вікні</p>
+          <button class="btn btn--mint" type="button" onclick="var m=this.closest('[data-tour]');m.innerHTML='&lt;iframe src=&quot;{{ SITE.tour3d }}&quot; title=&quot;3D-тур медичним центром&quot; allowfullscreen&gt;&lt;/iframe&gt;'">Запустити 3D-тур</button>
+        </div>
+      </div>
+    </div>
+    <p class="muted mt-s" style="font-size:.88rem">Порада: використовуйте мишу або жести, щоб оглядатися; натисніть на стрілки, щоб переходити між приміщеннями.</p>
+    <div class="mt-l">{{ m.cta_strip('Сподобалося? Чекаємо на вас наживо', SITE.address ~ ' · Пн–Пт 9:00–19:00, Сб 9:00–16:00') }}</div>
+  </div>
+</section>
+{% endblock %}

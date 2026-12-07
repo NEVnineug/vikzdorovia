@@ -1,0 +1,236 @@
+{% import '_macros.html' as m with context %}
+<!DOCTYPE html>
+<html lang="uk" data-root="{{ root }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  {% if desc %}<meta name="description" content="{{ desc }}">{% endif %}
+  {% if index is defined and not index %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#20264b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Медичний центр «Вік здоров’я»">
+  <meta property="og:title" content="{{ title }}">
+  {% if desc %}<meta property="og:description" content="{{ desc }}">{% endif %}
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ DOMAIN }}/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ root }}assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ root }}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ root }}assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="{{ root }}assets/fonts/montserrat-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ root }}assets/fonts/noto-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+  <script>document.documentElement.classList.add('js');window.VZ_CONFIG={endpoint:'/wp-admin/admin-ajax.php',v:'{{ VERSION }}'};</script>
+  {% for x in ld|default([]) %}{{ jsonld(x) }}{% endfor %}
+</head>
+<body class="{{ body_class|default('') }}"{% if body_service %} data-service="{{ body_service }}"{% endif %}>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__group">
+      <a class="topbar__item" href="{{ SITE.route }}" target="_blank" rel="noopener">{{ icon('pin') }}{{ SITE.address }}</a>
+      <span class="topbar__item topbar__hide-md">{{ icon('clock') }}Пн–Пт 9:00–19:00 · Сб 9:00–16:00 · Нд — вихідний</span>
+    </div>
+    <div class="topbar__group">
+      <a class="topbar__item topbar__hide-md" href="mailto:{{ SITE.email }}">{{ icon('mail') }}{{ SITE.email }}</a>
+      <a class="topbar__item" href="tel:{{ SITE.phones[1][1] }}">{{ icon('phone') }}{{ SITE.phones[1][0] }}</a>
+      <div class="topbar__social">
+        <a href="{{ SITE.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a>
+        <a href="{{ SITE.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a>
+        <a href="{{ SITE.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ icon('youtube') }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% set sect = path.split('/')[1] if path != '/' else '' %}
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href="{{ url('/') }}" aria-label="Вік здоров’я — на головну"><img src="{{ root }}assets/brand/logo.svg" width="196" height="26" alt="Медичний центр «Вік здоров’я»"></a>
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav__list">
+        <li class="nav__item" data-dropdown>
+          <button class="nav__link{% if sect == 'services' %} is-active{% endif %}" aria-expanded="false" aria-controls="mega-services">Послуги {{ icon('chev') }}</button>
+          <div class="dropdown mega" id="mega-services">
+            <div class="container">
+              <div class="mega__grid">
+                {% for c in CATS %}
+                <div class="mega__col">
+                  <h3>{{ c[2] }}</h3>
+                  <ul>
+                    {% for s in c[4] %}{% set sp = '/services/' ~ s ~ '/' %}
+                    <li><a href="{{ url(sp) }}">{{ S[sp].name }}{% if S[sp].children %}<span class="count">{{ S[sp].children|length }}</span>{% endif %}</a></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+                {% endfor %}
+                <a class="mega__promo" href="{{ url('/pakety/') }}">
+                  {{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/01/ati_3836-scaled.jpeg', '', '300px') }}
+                  <span class="eyebrow" style="color:var(--mint-400)">Check-up</span>
+                  <h4>Комплексні обстеження</h4>
+                  <p>8 програм для жінок і чоловіків — разом дешевше.</p>
+                  <span class="link-arrow" style="color:#fff">Обрати пакет {{ icon('arrow') }}</span>
+                </a>
+              </div>
+            </div>
+            <div class="container mega__foot">
+              <a class="link-arrow" href="{{ url('/services/') }}">Усі послуги ({{ S|length }}) {{ icon('arrow') }}</a>
+              <a class="link-arrow" href="{{ url('/tsiny/') }}">Ціни на послуги {{ icon('arrow') }}</a>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link{% if sect == 'doctors' %} is-active{% endif %}" href="{{ url('/doctors/') }}">Лікарі</a></li>
+        <li class="nav__item"><a class="nav__link{% if sect == 'tsiny' %} is-active{% endif %}" href="{{ url('/tsiny/') }}">Ціни</a></li>
+        <li class="nav__item"><a class="nav__link{% if sect == 'pakety' %} is-active{% endif %}" href="{{ url('/pakety/') }}">Check-up</a></li>
+        <li class="nav__item nav__item--rel" data-dropdown>
+          <button class="nav__link{% if sect in ['pro-nas','photo','video','3d-tur','partners','medychnyj-turyzm','nashe-obladnannya-dlya-kosmetologiyi'] %} is-active{% endif %}" aria-expanded="false" aria-controls="menu-about">Клініка {{ icon('chev') }}</button>
+          <div class="dropdown menu-sm" id="menu-about">
+            <ul class="menu-sm__box">
+              <li><a href="{{ url('/pro-nas/') }}">{{ icon('home') }}<span><strong>Про клініку</strong><small>Місія, цінності, акредитація</small></span></a></li>
+              <li><a href="{{ url('/medychnyj-turyzm/') }}">{{ icon('plane') }}<span><strong>Медичний туризм</strong><small>Лікування для іногородніх та іноземців</small></span></a></li>
+              <li><a href="{{ url('/photo/') }}">{{ icon('image') }}<span><strong>Фото</strong><small>Операційна, палати, кабінети</small></span></a></li>
+              <li><a href="{{ url('/video/') }}">{{ icon('video') }}<span><strong>Відео</strong><small>Лікарі розповідають</small></span></a></li>
+              <li><a href="{{ url('/3d-tur/') }}">{{ icon('cube') }}<span><strong>3D-тур</strong><small>Віртуальна екскурсія центром</small></span></a></li>
+              <li><a href="{{ url('/partners/') }}">{{ icon('handshake') }}<span><strong>Партнери</strong><small>Лабораторії та страхові</small></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link{% if sect == 'articles' %} is-active{% endif %}" href="{{ url('/articles/') }}">Статті</a></li>
+        <li class="nav__item"><a class="nav__link{% if sect == 'kontakty' %} is-active{% endif %}" href="{{ url('/kontakty/') }}">Контакти</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" type="button" data-palette aria-label="Пошук по сайту (Ctrl+K)">{{ icon('search') }}</button>
+      <a class="header__phone" href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}<small>Запис та консультації</small></a>
+      <a href="#book" class="btn btn--sm header__book" data-book>Записатися</a>
+      <button class="icon-btn burger" type="button" data-drawer-open aria-label="Відкрити меню" aria-controls="drawer">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__head">
+      <img src="{{ root }}assets/brand/logo.svg" width="160" height="21" alt="Вік здоров’я">
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Закрити меню">{{ icon('x') }}</button>
+    </div>
+    <div class="drawer__body">
+      <button class="search__field" type="button" data-palette style="width:100%;margin:8px 0 6px;height:52px;text-align:left;padding-left:52px;color:#8a90aa">{{ icon('search') }}Знайти послугу або лікаря</button>
+      <ul class="m-nav">
+        <li><details><summary>Послуги {{ icon('chev') }}</summary>
+          <div class="m-nav__sub">
+            {% for c in CATS %}<h4>{{ c[2] }}</h4>{% for s in c[4] %}{% set sp = '/services/' ~ s ~ '/' %}<a href="{{ url(sp) }}">{{ S[sp].name }}</a>{% endfor %}{% endfor %}
+            <a href="{{ url('/services/') }}" class="link-arrow" style="margin-top:8px">Усі послуги {{ icon('arrow') }}</a>
+          </div></details></li>
+        <li><a href="{{ url('/doctors/') }}">Лікарі</a></li>
+        <li><a href="{{ url('/tsiny/') }}">Ціни</a></li>
+        <li><a href="{{ url('/pakety/') }}">Check-up пакети</a></li>
+        <li><details><summary>Клініка {{ icon('chev') }}</summary>
+          <div class="m-nav__sub">
+            <a href="{{ url('/pro-nas/') }}">Про клініку</a><a href="{{ url('/medychnyj-turyzm/') }}">Медичний туризм</a><a href="{{ url('/photo/') }}">Фото</a><a href="{{ url('/video/') }}">Відео</a><a href="{{ url('/3d-tur/') }}">3D-тур</a><a href="{{ url('/partners/') }}">Партнери</a>
+          </div></details></li>
+        <li><a href="{{ url('/articles/') }}">Статті</a></li>
+        <li><a href="{{ url('/kontakty/') }}">Контакти</a></li>
+      </ul>
+      <div class="drawer__contacts">
+        <a class="phone-link" href="tel:{{ SITE.phones[0][1] }}"><span class="phone-link__ico">{{ icon('phone') }}</span><span>{{ SITE.phones[0][0] }}<small>Пн–Пт 9:00–19:00 · Сб 9:00–16:00</small></span></a>
+        <a class="phone-link" href="tel:{{ SITE.phones[1][1] }}"><span class="phone-link__ico">{{ icon('phone') }}</span><span>{{ SITE.phones[1][0] }}<small>{{ SITE.address }}</small></span></a>
+      </div>
+    </div>
+    <div class="drawer__foot">
+      <a href="#book" class="btn btn--block" data-book>Записатися на прийом</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <img src="{{ root }}assets/brand/logo-white.svg" width="220" height="29" alt="Медичний центр «Вік здоров’я»" loading="lazy">
+      <p>Новий, сучасний медичний центр у Львові: консультації, діагностика, хірургія та стаціонар. Довгого віку — міцного здоров’я!</p>
+      <a class="license" href="{{ img_url(SITE.license_img) }}" data-lightbox="license" data-alt="Ліцензія МОЗ">{{ icon('shield') }}{{ SITE.license }}</a>
+    </div>
+    <div>
+      <h3>Пацієнтам</h3>
+      <ul>
+        <li><a href="{{ url('/services/') }}">Послуги</a></li>
+        <li><a href="{{ url('/tsiny/') }}">Ціни</a></li>
+        <li><a href="{{ url('/pakety/') }}">Check-up пакети</a></li>
+        <li><a href="{{ url('/doctors/') }}">Лікарі</a></li>
+        <li><a href="{{ url('/articles/') }}">Статті</a></li>
+        <li><a href="{{ url('/medychnyj-turyzm/') }}">Медичний туризм</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Клініка</h3>
+      <ul>
+        <li><a href="{{ url('/pro-nas/') }}">Про клініку</a></li>
+        <li><a href="{{ url('/photo/') }}">Фото</a></li>
+        <li><a href="{{ url('/video/') }}">Відео</a></li>
+        <li><a href="{{ url('/3d-tur/') }}">3D-тур</a></li>
+        <li><a href="{{ url('/partners/') }}">Партнери</a></li>
+        <li><a href="{{ url('/nashe-obladnannya-dlya-kosmetologiyi/') }}">Обладнання для косметології</a></li>
+      </ul>
+    </div>
+    <div class="footer__contact">
+      <h3>Контакти</h3>
+      <ul>
+        <li><a href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}</a></li>
+        <li><a href="tel:{{ SITE.phones[1][1] }}">{{ SITE.phones[1][0] }}</a></li>
+        <li><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></li>
+        <li>{{ SITE.address }}</li>
+        <li>Пн–Пт 9:00–19:00<br>Сб 9:00–16:00, Нд — вихідний</li>
+      </ul>
+      <div class="footer__social">
+        <a href="{{ SITE.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a>
+        <a href="{{ SITE.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a>
+        <a href="{{ SITE.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ icon('youtube') }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {{ YEAR }} Медичний центр «Вік здоров’я» · ПП «Савамед». Усі права захищено.</span>
+    <a href="{{ url('/polityka-konfidentsijnosti/') }}">Політика конфіденційності</a>
+  </div>
+</footer>
+
+<div class="mobile-cta" aria-label="Швидкий запис">
+  <a href="tel:{{ SITE.phones[0][1] }}" class="btn btn--ghost mobile-cta__call" aria-label="Зателефонувати {{ SITE.phones[0][0] }}">{{ icon('phone') }}</a>
+  <a href="#book" class="btn" data-book>Записатися на прийом</a>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Нагору">{{ icon('up') }}</button>
+
+<div class="modal" id="book-modal" aria-hidden="true">
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+    <button class="icon-btn modal__close" type="button" data-modal-close aria-label="Закрити">{{ icon('x') }}</button>
+    <div class="modal__head">
+      <span class="eyebrow">Онлайн-запис</span>
+      <h2 id="book-modal-title" data-default="Записатися на прийом">Записатися на прийом</h2>
+      <p>Залиште контакти — менеджер передзвонить і підбере зручний час.</p>
+    </div>
+    {{ m.book_form('modal') }}
+    <div class="modal__alt"><span>Або зателефонуйте:</span><a href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}</a><a href="tel:{{ SITE.phones[1][1] }}">{{ SITE.phones[1][0] }}</a></div>
+  </div>
+</div>
+
+<div class="palette" role="dialog" aria-modal="true" aria-label="Пошук по сайту">
+  <div class="palette__box">
+    <div class="search" data-search id="pal-search">
+      <div class="search__field">{{ icon('search') }}<input class="search__input" type="search" placeholder="Послуга, лікар або стаття…" aria-label="Пошук" role="combobox" aria-expanded="false" aria-controls="pal-results" autocomplete="off"><kbd class="search__kbd">Esc</kbd></div>
+      <div class="search__results" id="pal-results" role="listbox"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

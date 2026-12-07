@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container layout">
+    <div class="prose">{{ body }}</div>
+    <aside class="aside">
+      <div class="card-box card-box--navy">
+        <h3>{{ 'Запис на процедуру' if aside_book else 'Питання щодо даних?' }}</h3>
+        <p>{{ 'Менеджер підбере зручний час.' if aside_book else 'Напишіть нам: ' ~ SITE.email2 }}</p>
+        {% if aside_book %}<a href="#book" class="btn btn--mint btn--block" data-book data-service="Дерматологія">Записатися</a>{% else %}<a href="mailto:{{ SITE.email2 }}" class="btn btn--mint btn--block">Написати</a>{% endif %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

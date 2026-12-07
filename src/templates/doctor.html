@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+{% set dir_name = S[dc.dirs[0]].name if dc.dirs else '' %}
+<section class="section" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="profile mt-m">
+      <div class="profile__photo">{{ img(dc.photo, dc.name, '(max-width: 900px) 100vw, 420px', loading='eager', fetch=true) }}</div>
+      <div>
+        <span class="eyebrow">Лікар</span>
+        <h1 class="h1">{{ dc.name }}</h1>
+        <p class="profile__role">{{ dc.role_text }}</p>
+        <dl class="facts">
+          {% for f in dc.fields %}
+          <div><dt>{{ f.label }}</dt><dd>
+            {% if f.links %}{% for l in f.links %}<a href="{{ url(l.path) }}">{{ l.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+            {% else %}{{ f.value }}{% endif %}
+            {% if f.label == 'Досвід' and dc.years %}<br><span class="muted" style="font-weight:500">{{ dc.years }} {{ plural(dc.years, 'рік', 'роки', 'років') }} практики</span>{% endif %}
+          </dd></div>
+          {% endfor %}
+        </dl>
+        <div class="btn-row">
+          <a href="#book" class="btn btn--lg" data-book data-doctor="{{ dc.name }}" data-service="{{ dir_name }}" data-title="Запис до лікаря">Записатися на прийом {{ icon('arrow', 'i-arrow') }}</a>
+          <a class="phone-link" href="tel:{{ SITE.phones[0][1] }}"><span class="phone-link__ico">{{ icon('phone') }}</span><span>{{ SITE.phones[0][0] }}<small>Запис за телефоном</small></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if dc.bio or dc.services %}
+<section class="section section--paper">
+  <div class="container layout">
+    <div>
+      {% if dc.bio %}
+      <h2 class="h2">Біографія</h2>
+      <div class="prose mt-m">{{ fix_html(dc.bio, dc.name) }}</div>
+      {% endif %}
+      {% if dc.certs %}
+      <div class="block">
+        <div class="block__head"><h2>Сертифікати та дипломи</h2><span class="muted">{{ dc.certs|length }}</span></div>
+        <div class="certs">
+          {% for c in dc.certs %}<a href="{{ img_url(c) }}" data-lightbox="certs" data-alt="Сертифікат {{ loop.index }} — {{ dc.name }}">{{ img(c, 'Сертифікат ' ~ loop.index ~ ' — ' ~ dc.name, '160px') }}</a>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <aside class="aside">
+      {% if dc.services %}
+      <nav class="card-box">
+        <h3>Послуги лікаря</h3>
+        <ul class="side-nav">
+          {% for sp in dc.services[:14] %}{% if sp in S %}<li><a href="{{ url(sp) }}">{{ S[sp].name }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+      <div class="card-box card-box--navy">
+        <h3>Записатися до лікаря</h3>
+        <p>{{ dc.name }}</p>
+        <a href="#book" class="btn btn--mint btn--block" data-book data-doctor="{{ dc.name }}" data-service="{{ dir_name }}" data-title="Запис до лікаря">Записатися</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endif %}
+
+{% if others %}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split" style="margin-bottom:28px">
+      <h2 class="h3">Інші лікарі напрямку</h2>
+      <a class="link-arrow" href="{{ url('/doctors/') }}" style="justify-self:start">Уся команда {{ icon('arrow') }}</a>
+    </div>
+    <div class="doc-grid">{% for p in others %}{{ m.doc_card(p, d=loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{{ m.book_section(title='Запис до лікаря', lead='Залиште заявку — менеджер зв’яжеться з вами, щоб узгодити дату та час прийому.', source='doctor', service=dir_name) }}
+{% endblock %}

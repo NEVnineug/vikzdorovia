@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">Ціни на послуги</h1>
+    <p class="lead">Актуальний прайс медичного центру «Вік здоров’я»: {{ total }} позицій у {{ groups|length }} розділах — консультації, діагностика, процедури та операції.</p>
+  </div>
+</section>
+
+<div class="price-tools">
+  <div class="container price-tools__row">
+    <div class="search">
+      <label class="sr-only" for="price-q">Пошук у прайсі</label>
+      <div class="search__field">{{ icon('search') }}<input class="search__input" id="price-q" type="search" placeholder="Пошук послуги в прайсі" data-price-q autocomplete="off"></div>
+    </div>
+    <nav class="chipbar" aria-label="Розділи прайсу">
+      {% for g in groups %}<a class="chip" href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</div>
+
+<section class="section" style="padding-top:8px">
+  <div class="container layout">
+    <div>
+      {% for g in groups %}
+      <div class="price-group" id="{{ g.id }}" data-title="{{ g.title }}">
+        <div class="price-group__head">
+          <h2>{{ g.title }} <span class="muted" style="font-size:.6em;font-weight:500">· {{ g.rows|length }}</span></h2>
+          <a class="link-arrow" href="{{ url(g.path) }}">Про напрямок {{ icon('arrow') }}</a>
+        </div>
+        {{ m.price_table(g.rows, limit=10) }}
+      </div>
+      {% endfor %}
+      <div class="no-results" role="status">Нічого не знайдено. Спробуйте інше формулювання або <a class="accent" href="#book" data-book>залиште заявку</a> — адміністратор підкаже вартість.</div>
+      <p class="price-note">Ціни вказано у гривнях. Остаточна вартість лікування визначається лікарем після консультації та обстеження. Уточнити вартість можна за телефоном <a class="accent" href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}</a>.</p>
+    </div>
+    <aside class="aside">
+      <div class="card-box card-box--navy">
+        <h3>Потрібна консультація щодо вартості?</h3>
+        <p>Адміністратор допоможе підібрати послугу та лікаря.</p>
+        <a href="#book" class="btn btn--mint btn--block" data-book>Записатися</a>
+        <a href="tel:{{ SITE.phones[0][1] }}" class="btn btn--outline-light btn--block" style="margin-top:10px">{{ icon('phone') }}{{ SITE.phones[0][0] }}</a>
+      </div>
+      <a class="card-box card-box--ice" href="{{ url('/pakety/') }}" style="display:block">
+        <span class="eyebrow">Check-up</span>
+        <h3 class="mt-s">Пакети обстежень — разом дешевше</h3>
+        <span class="link-arrow">Обрати пакет {{ icon('arrow') }}</span>
+      </a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

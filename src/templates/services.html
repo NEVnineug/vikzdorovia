@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <h1 class="h1">Послуги медичного центру</h1>
+        <p class="lead">{{ PARENTS|length }} напрямків і {{ total }} сторінок послуг: консультації спеціалістів, діагностика, хірургія та стаціонар. Оберіть напрямок або скористайтеся пошуком.</p>
+      </div>
+      <div class="search" data-search id="svc-search" style="width:min(420px,100%)">
+        <label class="sr-only" for="svc-q">Знайти послугу</label>
+        <div class="search__field">{{ icon('search') }}<input class="search__input" id="svc-q" type="search" placeholder="Знайти послугу" role="combobox" aria-expanded="false" aria-controls="svc-results" autocomplete="off"></div>
+        <div class="search__results" id="svc-results" role="listbox"></div>
+      </div>
+    </div>
+    <ul class="kpis">
+      {% for c in CATS %}<li><a href="#{{ c[0] }}">{{ icon('arrow') }}<b>{{ c[2] }}</b> · {{ c[4]|length }}</a></li>{% endfor %}
+      <li><a href="{{ url('/tsiny/') }}">{{ icon('file') }}<b>Ціни</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% for c in CATS %}
+    <div class="cat-block" id="{{ c[0] }}">
+      <div class="cat-block__head">
+        <span class="eyebrow">{{ '%02d'|format(loop.index) }}</span>
+        <h2 class="h3">{{ c[2] }}</h2>
+        <p>{{ c[3] }}</p>
+      </div>
+      <div class="dir-grid">
+        {% for s in c[4] %}{% set sp = '/services/' ~ s ~ '/' %}{% set sv = S[sp] %}
+        <article class="dir-card reveal" style="--d:{{ loop.index0 % 2 }}">
+          <a class="dir-card__img" href="{{ url(sp) }}" tabindex="-1" aria-hidden="true">{{ img(sv.thumb, '', '112px') }}</a>
+          <div>
+            <h3><a href="{{ url(sp) }}">{{ sv.name }}</a></h3>
+            <div class="dir-card__meta">{% if sv.children %}{{ sv.children|length }} {{ plural(sv.children|length, 'послуга', 'послуги', 'послуг') }}{% endif %}{% if sv.children and sv.consult %} · {% endif %}{% if sv.consult %}консультація від {{ sv.consult|money }} грн{% endif %}{% if not sv.children and not sv.consult %}Детальніше про напрямок{% endif %}</div>
+            {% if sv.children %}
+            <ul class="dir-card__sub">
+              {% for ch in sv.children[:4] %}<li><a href="{{ url(ch) }}">{{ S[ch].name }}</a></li>{% endfor %}
+              {% if sv.children|length > 4 %}<li><a href="{{ url(sp) }}#posluhy">+{{ sv.children|length - 4 }}</a></li>{% endif %}
+            </ul>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="mt-l">{{ m.cta_strip('Не знаєте, до якого лікаря звернутися?', 'Зателефонуйте або залиште заявку — адміністратор допоможе зорієнтуватися та підбере спеціаліста.') }}</div>
+  </div>
+</section>
+{% endblock %}

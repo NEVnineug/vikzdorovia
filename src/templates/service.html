@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+{% set svc_name = par.name if is_parent else sv.name %}
+<section class="page-hero{% if sv.thumb %} page-hero--photo{% endif %}">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        {% if not is_parent %}<a class="badge mt-s" href="{{ url(par.path) }}">{{ par.name }}</a>{% endif %}
+        <h1 class="h1">{{ sv.h1 }}</h1>
+        {% set lead_txt = intro|striptags|trim %}
+        <div class="btn-row mt-m">
+          <a href="#book" class="btn btn--lg" data-book data-service="{{ par.name }}">Записатися на прийом {{ icon('arrow', 'i-arrow') }}</a>
+          <a class="phone-link" href="tel:{{ SITE.phones[0][1] }}"><span class="phone-link__ico">{{ icon('phone') }}</span><span>{{ SITE.phones[0][0] }}<small>Адміністратор допоможе з вибором лікаря</small></span></a>
+        </div>
+        <ul class="kpis">
+          {% if par.consult %}<li>{{ icon('stethoscope') }}Консультація <b>від {{ par.consult|money }} грн</b></li>{% endif %}
+          {% if docs %}<li>{{ icon('users') }}<b>{{ docs|length }}</b> {{ plural(docs|length, 'спеціаліст', 'спеціалісти', 'спеціалістів') }}</li>{% endif %}
+          {% if is_parent and sv.children %}<li>{{ icon('check') }}<b>{{ sv.children|length }}</b> {{ plural(sv.children|length, 'послуга', 'послуги', 'послуг') }} напрямку</li>{% endif %}
+          {% if prices %}<li>{{ icon('file') }}<b>{{ prices|length }}</b> позицій у прайсі</li>{% endif %}
+        </ul>
+      </div>
+      {% if sv.thumb %}<div class="page-hero__photo">{{ img(sv.thumb, sv.name, '(max-width: 860px) 100vw, 480px', loading='eager', fetch=true) }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container layout{% if not is_parent %} layout--left{% endif %}">
+    {% if not is_parent %}
+    <aside class="aside" aria-label="Послуги напрямку">
+      <nav class="card-box">
+        <a class="side-nav__title" href="{{ url(par.path) }}">{{ par.name }}</a>
+        <ul class="side-nav">
+          {% for ch in par.children %}<li><a href="{{ url(ch) }}"{% if ch == path %} aria-current="page"{% endif %}>{{ S[ch].name }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+      <div class="card-box card-box--navy">
+        <h3>Запис на консультацію</h3>
+        <p>Менеджер передзвонить і підбере зручний час.</p>
+        <a href="#book" class="btn btn--mint btn--block" data-book data-service="{{ par.name }}">Записатися</a>
+      </div>
+    </aside>
+    {% endif %}
+
+    <div>
+      {% if intro %}<div class="prose block" id="pro-napryam">{{ fix_html(intro, sv.name) }}</div>{% endif %}
+
+      {% if is_parent and sv.children %}
+      <div class="block" id="posluhy">
+        <div class="block__head"><h2>Послуги напрямку</h2><span class="muted">{{ sv.children|length }} {{ plural(sv.children|length, 'сторінка', 'сторінки', 'сторінок') }}</span></div>
+        <ul class="svc-list">
+          {% for ch in sv.children %}<li class="reveal" style="--d:{{ loop.index0 % 3 }}"><a href="{{ url(ch) }}">{{ S[ch].name }}{{ icon('arrow') }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if rest %}<div class="prose block">{{ fix_html(rest, sv.name) }}</div>{% endif %}
+
+      {% if docs %}
+      <div class="block" id="likari">
+        <div class="block__head"><h2>Лікарі напрямку</h2><a class="link-arrow" href="{{ url('/doctors/') }}?dir={{ par.slug }}">Усі лікарі {{ icon('arrow') }}</a></div>
+        <div class="doc-grid" style="--cols:3">
+          {% for d in docs[:6] %}{{ m.doc_card(d, d=loop.index0 % 3, sizes='(max-width: 600px) 100vw, 280px') }}{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if prices %}
+      <div class="block" id="tsiny">
+        <div class="block__head"><h2>Ціни: {{ svc_name }}</h2><a class="link-arrow" href="{{ url('/tsiny/') }}#{{ par.slug }}">Повний прайс {{ icon('arrow') }}</a></div>
+        {{ m.price_table(prices, limit=12) }}
+        <p class="price-note">Остаточна вартість визначається після консультації лікаря. Ціни вказано у гривнях.</p>
+      </div>
+      {% elif not is_parent and par.prices %}
+      <div class="block">
+        <div class="cta-strip">
+          <div><h2>Вартість</h2><p>Ціни на послуги напрямку «{{ par.name }}» — у прайсі ({{ par.prices|length }} позицій).</p></div>
+          <div class="btn-row"><a class="btn btn--dark" href="{{ url('/tsiny/') }}#{{ par.slug }}">Переглянути ціни {{ icon('arrow', 'i-arrow') }}</a></div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if is_parent %}
+    <aside class="aside" aria-label="Навігація сторінкою">
+      {% if toc|length > 1 %}
+      <nav class="card-box">
+        <h3>На цій сторінці</h3>
+        <ul class="toc">
+          {% if sv.children %}<li><a href="#posluhy">Послуги напрямку</a></li>{% endif %}
+          {% for id, t in toc[:8] %}<li><a href="#{{ id }}">{{ t|truncate(60) }}</a></li>{% endfor %}
+          {% if docs %}<li><a href="#likari">Лікарі</a></li>{% endif %}
+          {% if prices %}<li><a href="#tsiny">Ціни</a></li>{% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+      <div class="card-box card-box--navy">
+        <h3>Запис на прийом</h3>
+        <ul class="info-list" style="color:#c9cee6">
+          <li>{{ icon('phone') }}<span><a href="tel:{{ SITE.phones[0][1] }}" style="color:#fff">{{ SITE.phones[0][0] }}</a><small style="color:#9aa2c8">Пн–Пт 9:00–19:00, Сб 9:00–16:00</small></span></li>
+          <li>{{ icon('pin') }}<span style="color:#fff">{{ SITE.address }}</span></li>
+        </ul>
+        <a href="#book" class="btn btn--mint btn--block" data-book data-service="{{ par.name }}">Записатися онлайн</a>
+      </div>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+
+{% set related = [] %}
+{% for c in CATS %}{% if par.slug in c[4] %}{% for s in c[4] %}{% if s != par.slug %}{% set _ = related.append('/services/' ~ s ~ '/') %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--split" style="margin-bottom:28px">
+      <h2 class="h3">Інші напрямки</h2>
+      <a class="link-arrow" href="{{ url('/services/') }}" style="justify-self:start">Усі послуги {{ icon('arrow') }}</a>
+    </div>
+    <div class="svc-grid">{% for p in related[:4] %}{{ m.svc_card(p, d=loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+
+{{ m.book_section(title='Запис: ' ~ svc_name, source='service', service=par.name) }}
+{% endblock %}

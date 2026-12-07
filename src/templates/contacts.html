@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <h1 class="h1">Контакти</h1>
+        <p class="lead">Медичний центр «Вік здоров’я» — {{ SITE.address }}. Запишіться за телефоном або онлайн.</p>
+      </div>
+      <span class="open-state" data-open-state></span>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-card reveal">{{ icon('pin') }}<h3>Адреса</h3><p>{{ SITE.address }}</p><span class="muted" style="font-size:.88rem">Кінцева трамваю №7. Зелений район, під’їзд до входу, зона для паркування.</span><a class="link-arrow" href="{{ SITE.route }}" target="_blank" rel="noopener" style="font-size:.9rem">Прокласти маршрут {{ icon('arrow-up-right') }}</a></div>
+      <div class="contact-card reveal" style="--d:1">{{ icon('phone') }}<h3>Телефони</h3><a href="tel:{{ SITE.phones[0][1] }}">{{ SITE.phones[0][0] }}</a><a href="tel:{{ SITE.phones[1][1] }}">{{ SITE.phones[1][0] }}</a></div>
+      <div class="contact-card reveal" style="--d:2">{{ icon('mail') }}<h3>Email</h3><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a><a href="mailto:{{ SITE.email2 }}">{{ SITE.email2 }}</a></div>
+      <div class="contact-card reveal" style="--d:3">{{ icon('clock') }}<h3>Графік роботи</h3>
+        <ul class="hours">{% for d, h in SITE.hours %}<li><span>{{ d }}</span><span>{{ h }}</span></li>{% endfor %}</ul>
+        <span class="muted" style="font-size:.85rem">Стаціонар — цілодобово (неділя — вихідний)</span>
+      </div>
+    </div>
+    <div class="map mt-m reveal" data-map="{{ SITE.map_embed }}">
+      <div class="map__placeholder"><div>{{ icon('pin') }}<p>{{ SITE.address }}</p><button class="btn btn--dark btn--sm" type="button" data-map-load>Показати карту</button></div></div>
+    </div>
+    <div class="btn-row mt-m" style="justify-content:space-between">
+      <div class="footer__social" style="margin:0">
+        <a href="{{ SITE.facebook }}" target="_blank" rel="noopener" class="round-btn" aria-label="Facebook">{{ icon('facebook') }}</a>
+        <a href="{{ SITE.instagram }}" target="_blank" rel="noopener" class="round-btn" aria-label="Instagram">{{ icon('instagram') }}</a>
+        <a href="{{ SITE.youtube }}" target="_blank" rel="noopener" class="round-btn" aria-label="YouTube">{{ icon('youtube') }}</a>
+      </div>
+      <a class="link-arrow" href="{{ url('/3d-tur/') }}">Подивитися клініку в 3D-турі {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+{{ m.book_section(title='Зв’язатися з нами', lead='Залиште повідомлення — наш менеджер зв’яжеться з вами.', source='contacts') }}
+{% endblock %}

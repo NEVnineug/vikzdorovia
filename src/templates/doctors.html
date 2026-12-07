@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <h1 class="h1">Лікарі «Вік здоров’я»</h1>
+    <p class="lead">Висококваліфіковані спеціалісти: лікарі та хірурги вищої атестаційної категорії, доктори й кандидати медичних наук, професори та доценти кафедр ЛНМУ імені Данила Галицького.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="container" data-filter-list="#doc-list">
+    <div class="btn-row" style="justify-content:space-between;margin-bottom:28px;gap:16px">
+      <div class="chipbar" role="group" aria-label="Фільтр за напрямком" style="flex:1;min-width:0">
+        <button class="chip" type="button" data-filter="*" aria-pressed="true">Усі</button>
+        {% for p in filters %}<button class="chip" type="button" data-filter="{{ S[p].slug }}" aria-pressed="false">{{ S[p].name }}</button>{% endfor %}
+      </div>
+      <div class="search" style="width:min(300px,100%)">
+        <label class="sr-only" for="doc-q">Пошук лікаря</label>
+        <div class="search__field">{{ icon('search') }}<input class="search__input" id="doc-q" type="search" placeholder="Прізвище або спеціальність" data-filter-q style="height:48px" autocomplete="off"></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-bottom:20px;font-size:.9rem">Показано лікарів: <b data-count>{{ order|length }}</b></p>
+    <div class="doc-grid" id="doc-list">
+      {% for p in order %}{{ m.doc_card(p, d=loop.index0 % 4, sizes='(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 300px') }}{% endfor %}
+    </div>
+    <div class="no-results" role="status">Лікарів за цим запитом не знайдено.</div>
+    <div class="mt-l">{{ m.cta_strip('Допоможемо обрати лікаря', 'Опишіть проблему адміністратору — підкажемо, до якого спеціаліста звернутися.') }}</div>
+  </div>
+</section>
+{% endblock %}

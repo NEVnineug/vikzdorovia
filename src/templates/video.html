@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <h1 class="h1">Відео</h1>
+        <p class="lead">Лікарі «Вік здоров’я» розповідають про хірургію, діагностику та лікування. {{ videos|length }} відео.</p>
+      </div>
+      <a class="btn btn--ghost" href="{{ SITE.youtube }}" target="_blank" rel="noopener">{{ icon('youtube') }}Наш YouTube-канал</a>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="video-grid">
+      {% for v in videos %}
+      <article class="video-card reveal" style="--d:{{ loop.index0 % 3 }}">
+        {% if v.yt %}<div class="yt" data-yt="{{ v.yt }}" aria-label="Відтворити: {{ v.title }}"></div>
+        {% else %}<video controls preload="none" playsinline src="{{ v.mp4 }}" aria-label="{{ v.title }}"></video>{% endif %}
+        <h3>{{ v.title }}</h3>
+        {% if v.desc %}<p>{{ v.desc }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

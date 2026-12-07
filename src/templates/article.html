@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<article>
+  <header class="section" style="padding-bottom:0;padding-top:clamp(24px,3vw,40px)">
+    <div class="container container--narrow">
+      {{ m.crumbs_nav(crumbs) }}
+      <div class="art-card__meta mt-m"><time datetime="{{ a.iso }}">{{ a.date_h }}</time><span>{{ a.read }} хв читання</span></div>
+      <h1 class="h1 mt-s">{{ a.title }}</h1>
+    </div>
+    {% if a.img %}
+    <div class="container container--read">
+      <div class="page-hero__photo mt-m" style="aspect-ratio:16/8">{{ img(a.img, a.title, '(max-width: 1100px) 100vw, 1080px', loading='eager', fetch=true) }}</div>
+    </div>
+    {% endif %}
+  </header>
+  <div class="section" style="padding-top:clamp(32px,4vw,56px)">
+    <div class="container container--read layout layout--article">
+      <div class="prose">{{ fix_html(body, a.title) }}</div>
+      <aside class="aside">
+        {% if toc|length > 2 %}
+        <nav class="card-box"><h3>Зміст</h3><ul class="toc">{% for id, t in toc %}<li><a href="#{{ id }}">{{ t|truncate(70) }}</a></li>{% endfor %}</ul></nav>
+        {% endif %}
+        <div class="card-box card-box--navy">
+          <h3>Потрібна консультація?</h3>
+          <p>Інформація в статті не замінює огляду лікаря.</p>
+          <a href="#book" class="btn btn--mint btn--block" data-book>Записатися</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--split" style="margin-bottom:28px">
+      <h2 class="h3">Читайте також</h2>
+      <a class="link-arrow" href="{{ url('/articles/') }}" style="justify-self:start">Усі статті {{ icon('arrow') }}</a>
+    </div>
+    <div class="art-grid">{% for p in rel %}{{ m.art_card(p, d=loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+{{ m.book_section(source='article') }}
+{% endblock %}

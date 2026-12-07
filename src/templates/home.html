@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow">Медичний центр у Львові</span>
+      <h1 class="h-display hero__title" id="hero-h">Довгого віку —<br><em>міцного здоров’я</em></h1>
+      <p class="lead">Консультації, діагностика, хірургія та стаціонар в одному центрі. Висококваліфіковані спеціалісти й новітнє обладнання — допомога якісно, оперативно та професійно.</p>
+
+      <div class="search" data-search id="hero-search">
+        <label class="sr-only" for="hero-q">Знайти послугу або лікаря</label>
+        <div class="search__field">{{ icon('search') }}<input class="search__input" id="hero-q" type="search" placeholder="Знайти послугу або лікаря" role="combobox" aria-expanded="false" aria-controls="hero-results" aria-autocomplete="list" autocomplete="off"></div>
+        <div class="search__results" id="hero-results" role="listbox" aria-label="Результати пошуку"></div>
+      </div>
+      <div class="search__tags">Часто шукають:
+        {% for t, p in hero_tags[:4] %}<a href="{{ url(p) }}">{{ t }}</a>{% endfor %}
+      </div>
+
+      <div class="btn-row hero__ctas">
+        <a href="#book" class="btn btn--lg" data-book>Записатися на прийом {{ icon('arrow', 'i-arrow') }}</a>
+        <a class="phone-link" href="tel:{{ SITE.phones[0][1] }}"><span class="phone-link__ico">{{ icon('phone') }}</span><span>{{ SITE.phones[0][0] }}<small>Пн–Пт 9:00–19:00 · Сб 9:00–16:00</small></span></a>
+      </div>
+    </div>
+
+    <div class="hero__media" aria-hidden="false">
+      <div class="hero__ph hero__ph--a">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/img_8686.png', 'Хірурги медичного центру «Вік здоров’я» під час лапароскопічної операції', '(max-width: 980px) 90vw, 560px', loading='eager', fetch=true) }}</div>
+      <div class="hero__ph hero__ph--b">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/01/ati_3836-scaled.jpeg', 'Ультразвукова діагностика', '(max-width: 980px) 45vw, 280px', loading='eager') }}</div>
+      <div class="hero__ph hero__ph--c">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/c4aa5a0c805d905e4ec7ad2eba83b61f-scaled.jpg', 'Палата для післяопераційного перебування', '(max-width: 980px) 34vw, 200px', loading='eager') }}</div>
+      <div class="hero__badge">
+        <span class="hero__badge-ico">{{ icon('shield') }}</span>
+        <span><strong>Акредитація МОЗ України</strong><span>Перша кваліфікаційна категорія</span></span>
+      </div>
+      <div class="hero__live"><b>Стаціонар — цілодобово</b><span>Неділя — вихідний</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Чому нам довіряють">
+  <div class="container trust__grid">
+    <div class="trust__item reveal"><span class="trust__ico">{{ icon('award') }}</span><div><strong>Спеціалісти зі стажем від 20 років</strong><span>Лікарі та хірурги вищої атестаційної категорії</span></div></div>
+    <div class="trust__item reveal" style="--d:1"><span class="trust__ico">{{ icon('users') }}</span><div><strong>Доктори та кандидати медичних наук</strong><span>Професори й доценти ЛНМУ імені Данила Галицького</span></div></div>
+    <div class="trust__item reveal" style="--d:2"><span class="trust__ico">{{ icon('bed') }}</span><div><strong>Операційна та стаціонар</strong><span>Палати для післяопераційного перебування</span></div></div>
+    <div class="trust__item reveal" style="--d:3"><span class="trust__ico">{{ icon('shield') }}</span><div><strong>Ліцензія МОЗ №015589</strong><span>Від 14.07.2023 · перша кваліфікаційна категорія</span></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="svc-h">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack">
+        <span class="eyebrow">Послуги</span>
+        <h2 class="h2" id="svc-h">{{ PARENTS|length }} медичних напрямків під одним дахом</h2>
+      </div>
+      <p class="lead">Від консультації та діагностики до операції й відновлення в стаціонарі — на базі одного медичного центру, з персональним підходом до кожного пацієнта.</p>
+    </div>
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Категорії послуг">
+        {% for c in CATS %}<button class="tab" role="tab" id="tab-{{ c[0] }}" aria-controls="panel-{{ c[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ c[1] }}<span class="count">{{ c[4]|length }}</span></button>{% endfor %}
+      </div>
+      {% for c in CATS %}
+      <div class="svc-grid mt-m" role="tabpanel" id="panel-{{ c[0] }}" aria-labelledby="tab-{{ c[0] }}"{% if not loop.first %} hidden{% endif %}>
+        {% for s in c[4] %}{{ m.svc_card('/services/' ~ s ~ '/', d=loop.index0 % 4) }}{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="btn-row mt-m">
+      <a class="btn btn--dark" href="{{ url('/services/') }}">Усі послуги {{ icon('arrow', 'i-arrow') }}</a>
+      <a class="btn btn--ghost" href="{{ url('/tsiny/') }}">Ціни на послуги</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="surg-h">
+  <div class="container split">
+    <div class="split__media reveal">
+      <div class="collage">
+        <figure>{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/ATI_3651.jpg', 'Хірургічний інструментарій', '(max-width: 920px) 55vw, 340px') }}</figure>
+        <figure>{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/afcfa3ab63f548d626a8903d32baba69-scaled.jpg', 'Палата стаціонару', '(max-width: 920px) 40vw, 260px') }}</figure>
+        <figure>{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/02/img_8743.jpg', 'Наркозно-дихальний апарат', '(max-width: 920px) 40vw, 260px') }}</figure>
+      </div>
+    </div>
+    <div class="reveal" style="--d:1">
+      <span class="eyebrow">Хірургія та стаціонар</span>
+      <h2 class="h2 mt-s" id="surg-h">Сучасна операційна і комфортні палати для відновлення</h2>
+      <p class="lead mt-s">Операційна обладнана бездоганною апаратурою та професійним інструментарієм. Після втручання пацієнт перебуває під наглядом кваліфікованого персоналу в палаті з індивідуальним мікрокліматом.</p>
+      <ul class="feature-list">
+        <li><span class="feature-list__ico">{{ icon('pulse') }}</span><div><strong>Малотравматичні операції</strong><span>Значна частина втручань — лапароскопічним методом: швидке відновлення та практично непомітні рубці.</span></div></li>
+        <li><span class="feature-list__ico">{{ icon('syringe') }}</span><div><strong>Усі види анестезії</strong><span>Загальний наркоз, регіонарна та місцева анестезія; апарат останнього покоління Leon plus.</span></div></li>
+        <li><span class="feature-list__ico">{{ icon('bed') }}</span><div><strong>Палати з усім необхідним</strong><span>Санвузол і душ у палаті, кнопка виклику медсестри, дієтичне харчування після операції.</span></div></li>
+        <li><span class="feature-list__ico">{{ icon('heart') }}</span><div><strong>Повний супровід</strong><span>Догляд професійних медичних сестер у ранньому та пізньому післяопераційному періоді.</span></div></li>
+      </ul>
+      <div class="btn-row mt-m">
+        <a class="btn" href="#book" data-book data-service="Загальна хірургія">Консультація хірурга {{ icon('arrow', 'i-arrow') }}</a>
+        <a class="link-arrow" href="{{ url('/services/zagalna-hirurgiya/') }}">Загальна хірургія {{ icon('arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pkg-h">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack">
+        <span class="eyebrow">Check-up пакети</span>
+        <h2 class="h2" id="pkg-h">Комплексні обстеження — разом дешевше</h2>
+      </div>
+      <div class="stack">
+        <p class="lead">Ми зібрали консультації, УЗД та аналізи в готові програми для жінок і чоловіків — з фіксованою ціною.</p>
+        <a class="link-arrow" href="{{ url('/pakety/') }}">Усі {{ PKG_ORDER|length }} пакетів {{ icon('arrow') }}</a>
+      </div>
+    </div>
+    <div class="pkg-grid">
+      {% for it in PKG_ORDER[:4] %}{{ m.pkg_card(it.path, d=loop.index0, feature=loop.first) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ice" aria-labelledby="doc-h">
+  <div class="container">
+    <div data-carousel class="carousel">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <span class="eyebrow">Лікарі</span>
+          <h2 class="h2" id="doc-h">Наші лікарі — наша гордість</h2>
+        </div>
+        <div class="stack">
+          <p class="lead">Лікарі вищої атестаційної категорії, доктори та кандидати медичних наук, професори та доценти кафедр Львівського національного медичного університету.</p>
+          <div class="btn-row" style="justify-content:space-between">
+            <a class="link-arrow" href="{{ url('/doctors/') }}">Уся команда ({{ DOC|length }}) {{ icon('arrow') }}</a>
+            <div class="carousel__nav"><button class="round-btn" type="button" data-prev aria-label="Попередні лікарі">{{ icon('arrow-left') }}</button><button class="round-btn" type="button" data-next aria-label="Наступні лікарі">{{ icon('arrow') }}</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel__track">
+        {% for p in docs %}{{ m.doc_card(p, d=loop.index0 % 4) }}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-h">
+  <div class="container">
+    <div class="split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Про клініку</span>
+        <h2 class="h2 mt-s" id="why-h">Досвід, зручність і безпека — найголовніше, чого ми дотримуємось</h2>
+        <p class="lead mt-s">Ваше здоров’я — найбільша цінність. Тому наші принципи ґрунтуються на сучасному рівні надання медичних послуг: професіоналізм, якість і конфіденційність у кожному візиті.</p>
+        <a class="link-arrow mt-m" href="{{ url('/pro-nas/') }}">Більше про клініку {{ icon('arrow') }}</a>
+      </div>
+      <div class="reveal" style="--d:1">
+        <div class="yt" data-yt="{{ SITE.about_video }}" aria-label="Відео про медичний центр «Вік здоров’я»" style="margin:0"></div>
+      </div>
+    </div>
+    <div class="pillars mt-l">
+      <div class="pillar reveal">
+        <span class="pillar__num">01</span>
+        <h3>Досвід</h3>
+        <ul><li>Спеціалісти зі стажем від 20 років</li><li>Лікарі та хірурги вищої атестаційної категорії</li><li>Доктори та кандидати медичних наук, професори та доценти ЛНМУ імені Данила Галицького</li></ul>
+      </div>
+      <div class="pillar reveal" style="--d:1">
+        <span class="pillar__num">02</span>
+        <h3>Зручність</h3>
+        <ul><li>Онлайн-запис до всіх фахівців у зручні дату й час</li><li>Вул. Погулянка, 6 (кінцева трамваю №7): зелений район, під’їзд до входу, зона для паркування</li><li>Дитяча зона у приміщенні клініки</li></ul>
+      </div>
+      <div class="pillar reveal" style="--d:2">
+        <span class="pillar__num">03</span>
+        <h3>Безпека</h3>
+        <ul><li>Вентиляція з противірусними та протибактеріальними фільтрами</li><li>Бактерицидні рециркулятори в усіх кабінетах і палатах</li><li>Розклад візитів без перевищення санітарних норм щодо кількості пацієнтів</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="tour-h">
+  <div class="container">
+    <div class="band reveal">
+      <div class="band__img">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/12/img-2443-scaled.jpg', '', '100vw') }}</div>
+      <div class="band__inner">
+        <span class="eyebrow">Медичний туризм</span>
+        <h2 class="h2" id="tour-h">Лікування у Львові для пацієнтів з інших міст і країн</h2>
+        <p class="lead">Операції та діагностика з оториноларингології, щелепно-лицевої хірургії, гінекології, повний спектр ендоскопічних і лапароскопічних втручань.</p>
+        <ul class="band__list">
+          <li>{{ icon('check') }}Дистанційна попередня консультація лікаря</li>
+          <li>{{ icon('check') }}Зустріч в аеропорту чи на вокзалі, трансфер</li>
+          <li>{{ icon('check') }}Допомога з житлом і квитками</li>
+          <li>{{ icon('check') }}Персонал володіє англійською та польською</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--mint" href="{{ url('/medychnyj-turyzm/') }}">Як ми організовуємо лікування {{ icon('arrow', 'i-arrow') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="art-h">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack">
+        <span class="eyebrow">Статті</span>
+        <h2 class="h2" id="art-h">Лікарі пояснюють простою мовою</h2>
+      </div>
+      <a class="link-arrow" href="{{ url('/articles/') }}" style="justify-self:start">Усі статті {{ icon('arrow') }}</a>
+    </div>
+    <div class="art-grid">
+      {% for p in arts %}{{ m.art_card(p, d=loop.index0) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight section--paper" aria-labelledby="par-h">
+  <div class="container">
+    <div class="section-head section-head--split" style="margin-bottom:28px">
+      <h2 class="h3" id="par-h">Партнери: лабораторії та страхові компанії</h2>
+      <a class="link-arrow" href="{{ url('/partners/') }}" style="justify-self:start">Детальніше про партнерів {{ icon('arrow') }}</a>
+    </div>
+    <div class="logo-row">
+      {% for g in partners %}{% for l in g.logos %}<div class="logo-tile reveal" style="--d:{{ loop.index0 }}">{{ img(l, g.group ~ ' — партнер медичного центру', '200px') }}</div>{% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ m.book_section(source='home') }}
+{% endblock %}

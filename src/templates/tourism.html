@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero page-hero--photo">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <span class="eyebrow mt-m">В’їзний медичний туризм</span>
+        <h1 class="h1">Медичний туризм у Львові</h1>
+        <p class="lead">Іноземним та іногороднім пацієнтам ми пропонуємо широкий спектр операцій і діагностичних процедур з оториноларингології, щелепно-лицевої хірургії, гінекології та весь спектр ендоскопічних і лапароскопічних втручань.</p>
+        <div class="btn-row mt-m">
+          <a href="#book" class="btn btn--lg" data-book data-service="Медичний туризм">Отримати консультацію {{ icon('arrow', 'i-arrow') }}</a>
+        </div>
+      </div>
+      <div class="page-hero__photo">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2023/08/container.png', 'Львів', '(max-width: 860px) 100vw, 480px', loading='eager', fetch=true) }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="eyebrow">Переваги</span><h2 class="h2">Рівень обслуговування передових приватних клінік</h2></div>
+      <p class="lead">Медичний туризм — тимчасова поїздка з метою лікування, коли пацієнт отримує медичні послуги, недоступні або занадто дорогі вдома.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value reveal"><span class="value__ico">{{ icon('award') }}</span><h3>Професіоналізм</h3><p>Хірурги медичного центру, кожен з яких має стаж роботи понад 18 років, виконують ендоскопічні та лапароскопічні операції будь-якої складності.</p></div>
+      <div class="value reveal" style="--d:1"><span class="value__ico">{{ icon('shield') }}</span><h3>Гарантії</h3><p>Медичний центр «Вік здоров’я» гарантує повний комплекс медичної допомоги.</p></div>
+      <div class="value reveal" style="--d:2"><span class="value__ico">{{ icon('stethoscope') }}</span><h3>Лікування</h3><p>Оптимальний курс підготовки до операції та реабілітації після неї з індивідуальною програмою лікування.</p></div>
+      <div class="value reveal" style="--d:3"><span class="value__ico">{{ icon('heart') }}</span><h3>Підтримка</h3><p>Додаткові послуги для підтримки та комфортного перебування іногородніх пацієнтів у нашому закладі.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container layout layout--steps">
+    <div class="aside">
+      <span class="eyebrow">Як це працює</span>
+      <h2 class="h2 mt-s">Медична клініка, якій ви можете довіряти</h2>
+      <p class="lead mt-s">Розуміючи складнощі, з якими може зіткнутися пацієнт з іншого міста чи країни, ми підготували додаткові послуги для максимального комфорту.</p>
+      <div class="btn-row mt-m"><a href="#book" class="btn" data-book data-service="Медичний туризм">Зв’язатися з адміністратором {{ icon('arrow', 'i-arrow') }}</a></div>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><div><strong>Дистанційна консультація</strong><p>Перед операцією потрібна попередня консультація — її призначають дистанційно. Зв’яжіться з адміністратором, і лікар проконсультує вас електронною поштою, у месенджері (Viber, WhatsApp, Messenger, Telegram) або Skype.</p></div></li>
+      <li class="reveal"><div><strong>Підготовка документів і обстежень</strong><p>Проінформуємо, які документи взяти з собою, які є варіанти оплати, у чому полягає передопераційне обстеження, які аналізи можна здати за місцем проживання, а які — безпосередньо перед операцією.</p></div></li>
+      <li class="reveal"><div><strong>Маршрут і квитки</strong><p>Підберемо прийнятний маршрут приїзду до Львова та забронюємо квитки.</p></div></li>
+      <li class="reveal"><div><strong>Зустріч і трансфер</strong><p>Зустрінемо в аеропорту чи на вокзалі, організуємо трансфер у день прибуття та від’їзду.</p></div></li>
+      <li class="reveal"><div><strong>Житло або стаціонар «все включено»</strong><p>Допоможемо знайти апартаменти чи готель, якщо лікування не потребує постійного перебування в центрі. У стаціонарі — система «все включено»: медикаменти, харчування, перев’язки, цілодобовий догляд.</p></div></li>
+      <li class="reveal"><div><strong>Спілкування без мовного бар’єру</strong><p>Більша частина персоналу медичного центру володіє англійською та польською мовами.</p></div></li>
+      <li class="reveal"><div><strong>Дозвілля для вас і близьких</strong><p>Допоможемо організувати дозвілля пацієнту та родичам, які приїхали з ним, зокрема послуги екскурсійних гідів.</p></div></li>
+    </ol>
+  </div>
+</section>
+{{ m.book_section(title='Розпочати лікування у Львові', lead='Залиште контакти — адміністратор зв’яжеться з вами та організує дистанційну консультацію лікаря.', source='tourism', service='Медичний туризм') }}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <h1 class="h1">Фото клініки</h1>
+        <p class="lead">Операційна, палати, діагностичні кабінети та рецепція медичного центру «Вік здоров’я».</p>
+      </div>
+      <div class="btn-row"><a class="btn btn--ghost" href="{{ url('/3d-tur/') }}">{{ icon('cube') }}3D-тур</a><a class="btn btn--ghost" href="{{ url('/video/') }}">{{ icon('video') }}Відео</a></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="gallery">
+      {% for g in gallery %}<a href="{{ img_url(g) }}" data-lightbox="gallery" data-alt="Фото медичного центру {{ loop.index }}" class="reveal" style="--d:{{ loop.index0 % 3 }}">{{ img(g, 'Медичний центр «Вік здоров’я» — фото ' ~ loop.index, '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 420px') }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

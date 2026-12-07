@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <h1 class="h1">Статті та новини</h1>
+        <p class="lead">Лікарі «Вік здоров’я» розповідають про симптоми, профілактику, діагностику та лікування — простою мовою.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:40px">
+  <div class="container" data-filter-list="#art-list">
+    <div class="btn-row" style="justify-content:space-between;margin-bottom:32px">
+      <p class="muted">Статей: <b data-count>{{ order|length }}</b></p>
+      <div class="search" style="width:min(360px,100%)">
+        <label class="sr-only" for="art-q">Пошук статті</label>
+        <div class="search__field">{{ icon('search') }}<input class="search__input" id="art-q" type="search" placeholder="Пошук за темою" data-filter-q style="height:48px" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="art-grid" id="art-list">
+      {% for p in order %}<div data-tags="all" data-name="{{ ART[p].title }} {{ ART[p].excerpt }}"{% if loop.first %} style="grid-column:1/-1"{% endif %}>{{ m.art_card(p, d=loop.index0 % 3, wide=loop.first) }}</div>{% endfor %}
+    </div>
+    <div class="no-results" role="status">За цим запитом статей не знайдено.</div>
+  </div>
+</section>
+{% endblock %}

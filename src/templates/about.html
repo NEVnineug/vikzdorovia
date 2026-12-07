@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% block main %}
+<section class="page-hero page-hero--photo">
+  <div class="container">
+    {{ m.crumbs_nav(crumbs) }}
+    <div class="page-hero__grid">
+      <div>
+        <span class="eyebrow mt-m">Про клініку</span>
+        <h1 class="h1">Довгого віку — міцного здоров’я!</h1>
+        <p class="lead">Медичний центр «Вік здоров’я» — новий, сучасний медичний центр у Львові, де завдяки висококваліфікованим спеціалістам і новітньому обладнанню допомога надається якісно, оперативно та професійно.</p>
+        <ul class="kpis">
+          <li>{{ icon('clock') }}Діагностично-консультативний підрозділ <b>9:00–19:00</b></li>
+          <li>{{ icon('bed') }}Стаціонар <b>цілодобово</b> (неділя — вихідний)</li>
+        </ul>
+      </div>
+      <div class="page-hero__photo">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/12/img-2443-scaled.jpg', 'Рецепція медичного центру «Вік здоров’я»', '(max-width: 860px) 100vw, 480px', loading='eager', fetch=true) }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Що ми робимо</span>
+      <h2 class="h2 mt-s">Невідкладна, амбулаторна, хірургічна та спеціалізована допомога</h2>
+      <p class="lead mt-s">Наші пацієнти отримують на найвищому рівні діагностичні обстеження, консультації, хірургічне лікування та відновлення в одному медичному центрі.</p>
+    </div>
+    <div class="reveal" style="--d:1">
+      <p class="muted" style="margin-bottom:12px">«Вік здоров’я» — еталонний приклад медичного закладу, де надання допомоги організовано на найвищому рівні:</p>
+      <ul class="checklist" style="font-size:1.05rem">
+        <li>висококваліфіковані спеціалісти;</li>
+        <li>сучасна операційна, обладнана бездоганною апаратурою;</li>
+        <li>професійний інструментарій;</li>
+        <li>палати для післяопераційного перебування;</li>
+        <li>індивідуальний мікроклімат кожного приміщення.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ice">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Місія та цінності</span>
+      <h2 class="h2">Бережемо та відновлюємо здоров’я кожного пацієнта</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value reveal"><span class="value__ico">{{ icon('heart') }}</span><h3>Наша місія</h3><p>Медичний центр «Вік здоров’я» — бережемо та відновлюємо здоров’я кожного пацієнта.</p></div>
+      <div class="value reveal" style="--d:1"><span class="value__ico">{{ icon('star') }}</span><h3>Наші цінності</h3><p>Професіоналізм, довіра, інновації — основа нашої роботи з максимальним задоволенням потреб пацієнтів.</p></div>
+      <div class="value reveal" style="--d:2"><span class="value__ico">{{ icon('users') }}</span><h3>Наша команда</h3><p>Досвідчені лікарі та медичний персонал, що працюють разом для вашого здоров’я.</p></div>
+      <div class="value reveal" style="--d:3"><span class="value__ico">{{ icon('lock') }}</span><h3>Конфіденційність</h3><p>Забезпечуємо безпеку, конфіденційність та індивідуальний підхід до кожного.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <a href="{{ img_url(SITE.license_img) }}" data-lightbox="sert" data-alt="Ліцензія МОЗ" class="page-hero__photo" style="display:block;aspect-ratio:auto;max-width:440px;background:#fff;border:1px solid var(--line-2)">{{ img(SITE.license_img, 'Документ про акредитацію / ліцензію МОЗ', '440px') }}</a>
+    </div>
+    <div class="reveal" style="--d:1">
+      <span class="eyebrow">Акредитація</span>
+      <h2 class="h2 mt-s">Акредитовано МОЗ України: перша кваліфікаційна категорія</h2>
+      <p class="lead mt-s">Медичний центр «Вік здоров’я» приватного підприємства «Савамед» успішно пройшов акредитацію МОЗ України та отримав першу кваліфікаційну категорію.</p>
+      <p class="muted mt-s">Акредитація закладу охорони здоров’я — це офіційне визнання наявності в закладі умов для високого рівня якісного, своєчасного медичного обслуговування, дотримання стандартів у сфері охорони здоров’я та відповідності медичних працівників єдиним кваліфікаційним вимогам.</p>
+      <p class="badge mt-m">{{ icon('shield') }} {{ SITE.license }}</p>
+    </div>
+  </div>
+</section>
+
+{% if team %}
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="eyebrow">Керівництво та провідні лікарі</span><h2 class="h2">Ми пишаємося професійністю кожного працівника</h2></div>
+      <a class="link-arrow" href="{{ url('/doctors/') }}" style="justify-self:start">Уся команда ({{ DOC|length }}) {{ icon('arrow') }}</a>
+    </div>
+    <div class="doc-grid">{% for p in team %}{{ m.doc_card(p, d=loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="eyebrow">Клініка зсередини</span><h2 class="h2">Подивіться, де ви будете лікуватися</h2></div>
+      <div class="btn-row"><a class="btn btn--dark" href="{{ url('/photo/') }}">{{ icon('image') }}Фото</a><a class="btn btn--ghost" href="{{ url('/3d-tur/') }}">{{ icon('cube') }}3D-тур</a><a class="btn btn--ghost" href="{{ url('/video/') }}">{{ icon('video') }}Відео</a></div>
+    </div>
+    <div class="collage collage--3">
+      <figure class="reveal">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/c4aa5a0c805d905e4ec7ad2eba83b61f-scaled.jpg', 'Палата', '(max-width: 900px) 50vw, 480px') }}</figure>
+      <figure class="reveal" style="--d:1">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/img_8686.png', 'Операційна', '(max-width: 900px) 40vw, 320px') }}</figure>
+      <figure class="reveal" style="--d:2">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/01/ati_3836-scaled.jpeg', 'Кабінет УЗД', '(max-width: 900px) 40vw, 320px') }}</figure>
+      <figure class="reveal" style="--d:1">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/img_4885.jpg', 'Кабінет лікаря', '(max-width: 900px) 40vw, 320px') }}</figure>
+      <figure class="reveal" style="--d:2">{{ img('https://vikzdorovia.com.ua/wp-content/uploads/2021/04/ATI_3902-e1621970361773.jpg', 'Ендоскопічне обладнання', '(max-width: 900px) 40vw, 320px') }}</figure>
+    </div>
+  </div>
+</section>
+{{ m.book_section(source='about') }}
+{% endblock %}
