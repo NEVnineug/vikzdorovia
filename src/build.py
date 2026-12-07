@@ -563,7 +563,7 @@ BRAND_RE = re.compile(r"\s*[-—–|]+\s*(медичний центр\s*)?[«\"]
 
 def meta_title(t):
     t = BRAND_RE.sub('', t.strip()).strip(' -—|')
-    return t if len(t) > 56 else f'{t} — Вік здоров’я'
+    return t if len(t) > 56 or re.search(r"Вік здоров['’]я", t) else f'{t} — Вік здоров’я'
 
 
 def clip(t, n=160):
