@@ -1,17 +1,135 @@
 {% extends 'base.html' %}
 {% import '_macros.html' as m with context %}
 {% block main %}
-<section class="section notfound">
-  <div class="container container--narrow">
-    <div class="notfound__code">404</div>
-    <h1 class="h2 mt-s">Сторінку не знайдено</h1>
-    <p class="lead mt-s" style="margin-inline:auto">Можливо, її перемістили. Скористайтеся пошуком або перейдіть до розділів нижче.</p>
-    <div class="search mt-m" data-search id="nf-search" style="margin-inline:auto;text-align:left">
-      <div class="search__field">{{ icon('search') }}<input class="search__input" type="search" placeholder="Знайти послугу або лікаря" aria-label="Пошук" role="combobox" aria-expanded="false" aria-controls="nf-results" autocomplete="off"></div>
-      <div class="search__results" id="nf-results" role="listbox"></div>
+{# Illustrated 404: a clinic corridor with a door plate "404", a wayfinding sign and a wall clock (a nod to "Вік"). #}
+<style>
+.vz404{position:relative;overflow:hidden;padding-block:clamp(48px,6vw,96px) clamp(64px,8vw,120px);background:linear-gradient(90deg,#fff 0%,#fff 48%,var(--ice-50) 48%,var(--ice-50) 100%)}
+.vz404__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
+.vz404__title{margin-top:16px;font-size:clamp(2rem,1.4rem + 2.5vw,3.3rem);font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.vz404__title span{color:var(--teal-600)}
+.vz404__lead{margin-top:18px;max-width:34em;font-size:var(--fs-lg);line-height:1.55;color:var(--ink-2)}
+.vz404 .search{margin-top:26px}
+.vz404 .btn-row{margin-top:22px}
+.vz404__label{margin:30px 0 12px;font-family:var(--f-display);font-weight:600;font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted)}
+.vz404__links{display:flex;flex-wrap:wrap;gap:8px}
+.vz404__links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:var(--pill);background:var(--ice-100);color:var(--teal-700);font-family:var(--f-display);font-weight:600;font-size:.875rem;transition:background-color .2s,color .2s}
+.vz404__links a:hover{background:var(--teal-600);color:#fff}
+.vz404__phone{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:26px;color:var(--c-muted);font-size:var(--fs-sm)}
+.vz404__phone a{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:1.125rem;color:var(--navy-900)}
+.vz404__phone a svg{width:20px;height:20px;color:var(--teal-600)}
+.vz404__phone a:hover{color:var(--teal-700)}
+
+.vz404__art{position:relative;width:100%;max-width:580px;justify-self:center;padding-bottom:84px}
+.vz404__art>svg{width:100%;height:auto}
+.vz404__hand{transform-origin:438px 92px;animation:vz404Spin 12s linear infinite}
+.vz404__hand--m{animation-duration:3s}
+.vz404__door{transform-origin:150px 0;transform-box:view-box;animation:vz404Door 6s ease-in-out infinite}
+.vz404__glow{animation:vz404Glow 6s ease-in-out infinite}
+.vz404__nudge{animation:vz404Nudge 1.8s ease-in-out infinite}
+.vz404__nudge--l{animation-name:vz404NudgeL}
+.vz404__card{position:absolute;left:0;bottom:0;width:min(310px,70%);padding:16px 18px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);box-shadow:var(--sh-3);font-size:.875rem;line-height:1.45}
+.vz404__card h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-700)}
+.vz404__card h2 svg{width:18px;height:18px}
+.vz404__card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0}
+.vz404__card dt{color:var(--c-muted)}
+.vz404__card dd{margin:0;font-weight:600;color:var(--navy-900)}
+.vz404__card dd.is-ok{color:var(--c-success)}
+
+@keyframes vz404Spin{to{transform:rotate(360deg)}}
+@keyframes vz404Door{0%,30%,100%{transform:scaleX(1)}50%,80%{transform:scaleX(.86)}}
+@keyframes vz404Glow{0%,30%,100%{opacity:0}50%,80%{opacity:.9}}
+@keyframes vz404Nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes vz404NudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media (max-width:960px){.vz404{background:#fff}.vz404__grid{grid-template-columns:minmax(0,1fr)}.vz404__art{max-width:540px}}
+@media (max-width:560px){
+  .vz404 .btn-row .btn{flex:1 1 100%}
+  .vz404__art{padding-bottom:0}
+  .vz404__card{position:relative;width:100%;margin-top:-4px}
+}
+@media (prefers-reduced-motion:reduce){.vz404__hand,.vz404__door,.vz404__glow,.vz404__nudge{animation:none}}
+</style>
+<section class="vz404" aria-labelledby="vz404-title">
+  <div class="container vz404__grid">
+    <div class="vz404__text">
+      <p class="eyebrow">Помилка 404</p>
+      <h1 class="vz404__title" id="vz404-title">Кабінету <span>№ 404</span> у нашій клініці немає</h1>
+      <p class="vz404__lead">Схоже, ви звернули не в той коридор: сторінку перенесли або в адресі є помилка. Знайдіть потрібну послугу чи лікаря через пошук або перейдіть до основних розділів.</p>
+      <div class="search" data-search id="nf-search">
+        <div class="search__field">{{ icon('search') }}<input class="search__input" type="search" placeholder="Знайти послугу або лікаря" aria-label="Пошук" role="combobox" aria-expanded="false" aria-controls="nf-results" autocomplete="off"></div>
+        <div class="search__results" id="nf-results" role="listbox"></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="{{ url('/') }}">На головну {{ icon('arrow', 'i-arrow') }}</a><a class="btn btn--ghost" href="#book" data-book>Записатися на прийом</a>
+      </div>
+      <p class="vz404__label">Основні розділи</p>
+      <nav class="vz404__links" aria-label="Основні розділи">
+        {% for t, p in [('Послуги', '/services/'), ('Лікарі', '/doctors/'), ('Ціни', '/tsiny/'), ('Check-up', '/pakety/'), ('УЗД-діагностика', '/services/uzd-diagnostyka/'), ('Лабораторія', '/services/laboratorna-diagnostyka/'), ('Хірургія', '/services/hirurgiya/'), ('Контакти', '/kontakty/')] %}<a href="{{ url(p) }}">{{ t }}</a>{% endfor %}
+      </nav>
+      <p class="vz404__phone">Реєстратура підкаже: <a href="tel:{{ SITE.phones[0][1] }}">{{ icon('phone') }}{{ SITE.phones[0][0] }}</a></p>
     </div>
-    <div class="btn-row mt-m" style="justify-content:center">
-      <a class="btn" href="{{ url('/') }}">На головну</a><a class="btn btn--ghost" href="{{ url('/services/') }}">Послуги</a><a class="btn btn--ghost" href="{{ url('/kontakty/') }}">Контакти</a>
+    <div class="vz404__art" aria-hidden="true">
+      <svg viewBox="0 0 560 440" focusable="false">
+        <defs>
+          <linearGradient id="vz404Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f9fa"/><stop offset="1" stop-color="#e7f4f5"/></linearGradient>
+          <linearGradient id="vz404Light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe3d7" stop-opacity=".9"/><stop offset="1" stop-color="#7fe3d7" stop-opacity="0"/></linearGradient>
+          <linearGradient id="vz404Panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f6"/></linearGradient>
+        </defs>
+        <!-- room -->
+        <rect x="10" y="10" width="540" height="340" rx="28" fill="url(#vz404Wall)"/>
+        <rect x="10" y="300" width="540" height="12" fill="#d8eef0"/>
+        <path d="M10 350h540v40a28 28 0 0 1-28 28H38a28 28 0 0 1-28-28z" fill="#dfe6f0"/>
+        <path d="M60 372h90M200 394h120M380 376h110" stroke="#eef1f6" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- door frame + plate -->
+        <rect x="140" y="92" width="152" height="260" rx="6" fill="#20264b"/>
+        <rect x="150" y="102" width="132" height="250" fill="#141832"/>
+        <path class="vz404__glow" d="M150 102h132v250H150z" fill="url(#vz404Light)"/>
+        <g class="vz404__door">
+          <rect x="150" y="102" width="132" height="250" fill="url(#vz404Panel)" stroke="#e2e6ef"/>
+          <rect x="166" y="122" width="100" height="92" rx="6" fill="none" stroke="#e2e6ef" stroke-width="2"/>
+          <rect x="166" y="232" width="100" height="100" rx="6" fill="none" stroke="#e2e6ef" stroke-width="2"/>
+          <rect x="258" y="226" width="16" height="6" rx="3" fill="#02808f"/>
+          <circle cx="262" cy="229" r="6" fill="#02808f"/>
+        </g>
+        <rect x="172" y="40" width="88" height="42" rx="10" fill="#02808f"/>
+        <text x="216" y="70" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="26" fill="#fff" letter-spacing="1">404</text>
+        <text x="216" y="35" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="11" fill="#636984" letter-spacing="2">КАБІНЕТ</text>
+
+        <!-- plant -->
+        <path d="M66 352h44l-6-46H72z" fill="#20264b"/>
+        <g fill="#3dd1c0"><path d="M88 306c-2-28-22-44-34-46 4 20 14 38 34 46z"/><path d="M88 306c4-34 20-52 36-56-4 26-16 46-36 56z" fill="#12949f"/><path d="M88 306c-6-22 0-44 8-60 8 20 6 42-8 60z" fill="#7fe3d7"/></g>
+
+        <!-- wall clock: "Вік" = time -->
+        <circle cx="438" cy="92" r="44" fill="#fff" stroke="#20264b" stroke-width="5"/>
+        <g stroke="#9aa1bd" stroke-width="3" stroke-linecap="round"><path d="M438 56v7M438 121v7M402 92h7M467 92h7"/></g>
+        <path class="vz404__hand" d="M438 92V68" stroke="#20264b" stroke-width="5" stroke-linecap="round"/>
+        <path class="vz404__hand vz404__hand--m" d="M438 92h22" stroke="#02808f" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="438" cy="92" r="4.5" fill="#20264b"/>
+
+        <!-- wayfinding sign -->
+        <rect x="336" y="160" width="190" height="132" rx="14" fill="#20264b"/>
+        <g font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="15" fill="#fff">
+          <text x="380" y="196">Реєстратура</text>
+          <text x="356" y="234">Лікарі</text>
+          <text x="356" y="272">Check-up</text>
+        </g>
+        <path d="M336 210h190M336 248h190" stroke="#2a3160" stroke-width="2"/>
+        <g fill="none" stroke="#3dd1c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <g class="vz404__nudge vz404__nudge--l"><path d="M368 190h-16M358 184l-6 6 6 6"/></g>
+          <g class="vz404__nudge"><path d="M488 228h18M500 222l6 6-6 6"/></g>
+          <g class="vz404__nudge"><path d="M488 266h18M500 260l6 6-6 6"/></g>
+        </g>
+        <!-- floor marking -->
+        <path d="M300 398c40-10 80-10 120 0" fill="none" stroke="#02808f" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+      </svg>
+      <div class="vz404__card">
+        <h2>{{ icon('file') }}Направлення</h2>
+        <dl>
+          <dt>Кабінет:</dt><dd>№ 404 — не існує</dd>
+          <dt>Пацієнт:</dt><dd>усе гаразд, просто заблукали</dd>
+          <dt>Куди:</dt><dd class="is-ok">на головну або в пошук</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
